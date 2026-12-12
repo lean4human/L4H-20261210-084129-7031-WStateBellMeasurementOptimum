@@ -24,6 +24,30 @@
           "value": "该精确值给出这一 W 态网络在所有贝尔态测量标架上的最佳界。由附录 G 的白噪声缩放关系可知，同一测量类的临界可见度为三除以十三的平方根。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero represents the identity observable. All repeated pairs enter the domain and zero and parallel correlations remain permissible in the inner optimization.",
+        "correspondence": {
+          "conclusion": "The nonnegative square root of the optimized squared expression equals the square root of thirteen divided by three. The fixed proof gives both an upper bound and an attaining configuration.",
+          "correspondence": "Equations five and ten supply the ket and trace, equation eleven supplies the inner optimization and equation twelve supplies the squared outer optimization. The frozen Lean uses the same domains and nested extrema as the bilingual manuscript.",
+          "definitions": "The target defines the normalized W ket, its density, Pauli and identity observables, trace correlations and the constrained squared-projection objective.",
+          "hypotheses": "The closed network uses two independent identical pure W sources, Bell state measurements in the two central frames and projective qubit measurements at the ends.",
+          "reviewer": "site-review-6e8cGPm0ZV-s6oi8oXDLh6rGjxW9dTphwlvNHN4kNIc",
+          "scope": "The target resolves the exact closed-network value for the pure W state within the Bell state measurement class. The noise threshold is an application of Appendix G.",
+          "source_statement": "For the pure W state, prove the exact value suggested by the numerical observation in Section Three D and the Table Three caption. The manuscript uses the variational definition in Proposition One."
+        },
+        "dependencies": "Mathlib supplies the mathematical vocabulary of the target. The fixed Trureturing result supplies the formal proof, with the source paper's Proposition One providing the network interpretation.",
+        "domains": "The domain comprises two real orthonormal frames, four independently chosen central indices from zero through three and two perpendicular real unit directions.",
+        "evidence": {
+          "audit_sha256": "e007b566b4e0163eb15bef95bd00810077d46eff8d5513d3cfc50d09b57ba1ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d473c64966f86dc3e0d3be43b071b94cb171aacee17936da20716d602c59a39c"
+        },
+        "nonvacuity": "The inner domain contains pairs of coordinate unit vectors and the outer domain contains standard frames. Both optimizations attain maxima by compactness and continuity.",
+        "preparer": "site-publication-50f241cbaeeac0db9f96dabf68247f1a83326ba8",
+        "reviewer": "site-review-6e8cGPm0ZV-s6oi8oXDLh6rGjxW9dTphwlvNHN4kNIc",
+        "source_sha256": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4",
+        "target_digest": "5bffd7abc987c832a6f5d36e3b299265c4ac107d65a4f7a2985254a4fa71ad15"
+      },
       "source": {
         "authors": [
           "Sudip Chakrabarty",
@@ -35,7 +59,7 @@
         "revision": "50f241cbaeeac0db9f96dabf68247f1a83326ba8",
         "sha256": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bffd7abc987c832a6f5d36e3b299265c4ac107d65a4f7a2985254a4fa71ad15"
     }
   }
