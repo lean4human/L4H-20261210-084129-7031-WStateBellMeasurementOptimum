@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nested pair represents three two-valued coordinates. Zero amplitudes outside the three specified positions remain part of the eight-dimensional basis.",
+      "clause": "pure-w-state-and-density",
+      "conclusion": "The trace uses the pure W density operator from the manuscript and the paper.",
+      "definitions": "The three listed basis positions are exactly zero-zero-one, zero-one-zero and one-zero-zero. The other five amplitudes vanish. The outer product with the conjugate vector is the density operator.",
+      "dependencies": "The finite matrix, complex square root, conjugation and outer product are supplied by Mathlib. The same state occurs in the fixed upstream correlation definition.",
+      "hypotheses": "Equation five fixes the pure W state. The positive square root of three normalizes the three equal amplitudes to unit total squared norm.",
+      "nonvacuity": "The three supported basis positions are distinct and each has squared amplitude one third, so the ket is normalized.",
+      "quantifiers": "The state is fixed. The function of the tensor-product basis index specifies every amplitude of the same three-qubit ket.",
+      "scope_and_credit": "Chakrabarty and Kundu specify this state in equation five on page three. This clause fixes the input state for their closed-network example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based index of Pauli X belongs to the three-element coordinate type. The identity setting uses the separate four-element measurement index.",
+      "clause": "pauli-coordinate-convention",
+      "conclusion": "The Lean indices zero, one and two select the paper's Pauli matrices one, two and three respectively.",
+      "definitions": "The cases are Pauli X, Y and Z in order, with negative imaginary unit in the upper right entry of Y and positive imaginary unit in the lower left.",
+      "dependencies": "The matrix notation and imaginary unit come from Mathlib. The solution wrapper identifies these three matrices with the positive-index upstream Pauli matrices.",
+      "hypotheses": "Section Two uses the qubit Pauli basis. All three parties use the same coordinate order in equation ten.",
+      "nonvacuity": "The three explicit two by two matrices are defined on the full qubit basis and are Hermitian.",
+      "quantifiers": "The three Lean matrix cases cover each Pauli coordinate used by the two frames and the end node.",
+      "scope_and_credit": "The Pauli observables follow the convention in Sections Two and Three. The coordinate shift is an implementation of that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either central measurement index can be zero independently. The corresponding matrix factor is the identity and the end-node Pauli factor stays in the middle.",
+      "clause": "frame-observables-and-correlation",
+      "conclusion": "Taking the real part of the trace gives the same real component as equation ten. Each nonzero measurement index selects frame vector one, two or three in the paper.",
+      "definitions": "The frame vectors give real linear combinations of the Pauli matrices. The ordered Kronecker factors are Alice, the end node and Charlie. Their trace against the density is the correlation.",
+      "dependencies": "The calculation uses Mathlib matrix operations and the explicit W vector and Pauli matrices. The fixed upstream tau has the same expression after aligning the Pauli convention.",
+      "hypotheses": "Both central observables are Hermitian because the frame coefficients are real. The tensor observable and density are Hermitian, which makes the trace of their product real.",
+      "nonvacuity": "Both standard frames and all index pairs define real traces. The paper's third-third and first-third examples are particular cases.",
+      "quantifiers": "For each pair of frames, the correlation is defined for both four-valued measurement indices and all three end-node Pauli components.",
+      "scope_and_credit": "The correlation is the paper's equation ten on page four. It is the single-source factor in the two-copy reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper uses orthonormal measurement axes. Reversing any axis preserves its two-qubit parity and can at most change the sign of each affected single-copy correlation, which disappears in the squared projections.",
+      "clause": "closed-network-measurement-class",
+      "conclusion": "The formal statement targets the resulting frame and index optimum for the fixed state, with the end-node directions supplied by the inner optimization.",
+      "definitions": "The nested optimization is the Bell-state measurement value of Proposition One after reduction to a correlation vector for each index pair.",
+      "dependencies": "Proposition One and Appendix B are the reference for the physical reduction. Within the arithmetic target, Mathlib supplies Euclidean space and orthonormality.",
+      "hypotheses": "The two copies are independent and identical, the centers perform Bell-state measurements, and the end nodes perform projective qubit measurements. Proposition One discharges the translation from those physical hypotheses to the variational expression.",
+      "nonvacuity": "Standard orthonormal frames are admissible. An ordered orthonormal triple in real dimension three spans the full space.",
+      "quantifiers": "Both central frames vary independently over all ordered orthonormal triples in real dimension three. The same pair of frames is used in both correlations.",
+      "scope_and_credit": "The scope is the two-copy closed network of Chakrabarty and Kundu in the Bell-state measurement class, with projective end-node measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero may occur in either pair, including twice in one pair. Equal index pairs and partially coincident pairs are also included.",
+      "clause": "independent-index-pairs",
+      "conclusion": "The outer set includes the inner optimization value for every permitted choice of both pairs and of both frames.",
+      "definitions": "Two ordered pairs select the correlation vectors in the inner optimization. The finite Lean type has exactly the four index values specified below equation twelve.",
+      "dependencies": "The target uses the identity branches of the correlation and the four finite index quantifiers. Those branches and quantifiers also appear in the fixed upstream claim.",
+      "hypotheses": "The paper describes both correlators using the same fixed central measurements and varies the two indices in each pair.",
+      "nonvacuity": "The set contains the value produced by the two standard frames and the third-third and first-third index pairs.",
+      "quantifiers": "The four independent indices each range from zero through three within the common frame pair.",
+      "scope_and_credit": "The domain appears directly below equation twelve on page five. The selected attained pair comes from the W-state paragraph on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or parallel input vectors and vanishing projections remain admissible. Both normalization conditions also apply when a correlator is zero.",
+      "clause": "orthogonal-unit-direction-optimization",
+      "conclusion": "The supremum equals the maximum in equation eleven because the feasible directions form a nonempty compact set and the objective is continuous.",
+      "definitions": "The two sums of squares equal to one are the squared Euclidean norms. The third equality is a zero dot product. The objective is a sum of two squared scalar projections.",
+      "dependencies": "Only finite real sums, real powers and the real supremum enter this definition. Equation eleven also gives a continuous closed form as a function of the two input vectors.",
+      "hypotheses": "The two directions correspond to the end-node setting sum and difference in Appendix B. The vectors being projected need only be real three-vectors.",
+      "nonvacuity": "Any two distinct coordinate unit vectors give admissible directions. Their feasible set is closed in a product of two unit spheres.",
+      "quantifiers": "For each ordered pair of real three-vectors the inner domain ranges over every ordered pair of perpendicular real unit vectors.",
+      "scope_and_credit": "The clause uses the defining maximum in equation eleven. Appendix B in the original paper gives its relation to projective qubit measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All identity and repeated index choices remain in the outer set. Its square-root argument is nonnegative because every inner value is a sum-of-squares maximum.",
+      "clause": "exact-value-and-attainment",
+      "conclusion": "The compact optimization attains its maximum. The fixed result proves the squared bound of thirteen ninths over the whole feasible set and exhibits a choice attaining that bound.",
+      "definitions": "Equation twelve expresses the square of the network value. The outer real square root returns the network value and the right-hand side is the positive square root of thirteen divided by three.",
+      "dependencies": "The target imports only Mathlib. The solution cites the fixed Trureturing declaration whose squared optimum lemma gives the upper bound and attainment.",
+      "hypotheses": "The frame spaces are compact orthogonal-matrix spaces and the index choices form a finite set. The trace varies continuously in each frame and equation eleven makes the inner value continuous in the trace vectors.",
+      "nonvacuity": "Standard frames and perpendicular coordinate directions witness a feasible value at the stated optimum, using the index pairs exhibited in the paper.",
+      "quantifiers": "The target is one equality for the fixed pure W state. The outer supremum includes every admissible frame pair and every quadruple of indices.",
+      "scope_and_credit": "The authors give the lower bound and describe a numerical search with no larger result. The exact upper bound is credited to the fixed Trureturing proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d473c64966f86dc3e0d3be43b071b94cb171aacee17936da20716d602c59a39c",
+  "repository": "lean4human/L4H-20261210-084129-7031-WStateBellMeasurementOptimum",
+  "reviewer_operation": "site-review-6e8cGPm0ZV-s6oi8oXDLh6rGjxW9dTphwlvNHN4kNIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers equation five's pure W input, both central frames, the Pauli and identity observables, the real correlation trace in equation ten, every central index choice and the perpendicular unit directions in equations eleven and twelve. The outer square root gives the exact value whose lower bound and numerical support appear in Section Three D and the Table Three caption. The fixed upstream theorem has the same optimized domains and proves the upper bound with attainment.",
+  "source_digest": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4",
+  "target_id": "proposition"
+}

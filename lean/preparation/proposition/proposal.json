@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\lvert W\\rangle=(\\lvert001\\rangle+\\lvert010\\rangle+\\lvert100\\rangle)/\\sqrt{3}$ and $\\rho_W=\\lvert W\\rangle\\langle W\\rvert$.",
+      "id": "pure-w-state-and-density",
+      "lean_fragment": "  let w : ((Fin 2 × Fin 2) × Fin 2) → ℂ := fun i =>\n    if i = ((0, 0), 1) ∨ i = ((0, 1), 0) ∨ i = ((1, 0), 0) then\n      1 / Complex.sqrt 3 else 0\n  (Matrix.trace (Matrix.vecMulVec w (star w) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\boldsymbol{\\sigma}=(\\sigma_1,\\sigma_2,\\sigma_3)$ for the Pauli matrices.",
+      "id": "pauli-coordinate-convention",
+      "lean_fragment": "noncomputable def wStateBsmPauli : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ\n  | 0 => !![0, 1; 1, 0]\n  | 1 => !![0, -Complex.I; Complex.I, 0]\n  | 2 => !![1, 0; 0, -1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For orthonormal frames $(e_1,e_2,e_3)$ and $(f_1,f_2,f_3)$ of $\\mathbb R^3$, put $A_i=e_i\\cdot\\boldsymbol{\\sigma}$, $C_i=f_i\\cdot\\boldsymbol{\\sigma}$ for $i=1,2,3$, and $A_0=C_0=I_2$. Define the real correlation vector by\n$$\n(\\tau_{\\mu\\nu})_k=\\operatorname{Tr}\\!\\left[\\rho_W(A_\\mu\\otimes\\sigma_k\\otimes C_\\nu)\\right],\\qquad k=1,2,3.\n$$",
+      "id": "frame-observables-and-correlation",
+      "lean_fragment": "noncomputable def wStateBsmTau (e f : Fin 3 → EuclideanSpace ℝ (Fin 3)) (μ ν : Fin 4) :\n    Fin 3 → ℝ := fun k =>\n  let w : ((Fin 2 × Fin 2) × Fin 2) → ℂ := fun i =>\n    if i = ((0, 0), 1) ∨ i = ((0, 1), 0) ∨ i = ((1, 0), 0) then\n      1 / Complex.sqrt 3 else 0\n  (Matrix.trace (Matrix.vecMulVec w (star w) *\n      Matrix.kronecker (Matrix.kronecker (if μ = 0 then 1 else\n          ∑ j : Fin 3,\n            ((e (if _h : μ = 0 then 0 else ⟨μ.val - 1, by omega⟩) j : ℝ) : ℂ) •\n              wStateBsmPauli j)\n        (wStateBsmPauli k)) (if ν = 0 then 1 else\n          ∑ j : Fin 3,\n            ((f (if _h : ν = 0 then 0 else ⟨ν.val - 1, by omega⟩) j : ℝ) : ℂ) •\n              wStateBsmPauli j))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closed network uses two independent identical pure W sources. Alice and Charlie use Bell-state measurements in their respective frames, and the two outer nodes use projective qubit measurements. The frames range over all orthonormal frames of $\\mathbb R^3$. The four indices vary independently, including zero and coincident pairs.",
+      "id": "closed-network-measurement-class",
+      "lean_fragment": "  Real.sqrt (sSup {q : ℝ |\n    ∃ e f : Fin 3 → EuclideanSpace ℝ (Fin 3),\n      Orthonormal ℝ e ∧ Orthonormal ℝ f ∧\n      ∃ μ ν μ' ν' : Fin 4,\n        q = wStateBsmLambda (wStateBsmTau e f μ ν) (wStateBsmTau e f μ' ν')}) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal N_c(W)=\n\\sqrt{\\max_{(e_i),(f_j)}\\ \\max_{\\mu,\\nu,\\mu',\\nu'\\in\\{0,1,2,3\\}}\n\\Lambda(\\tau_{\\mu\\nu},\\tau_{\\mu'\\nu'})}",
+      "id": "independent-index-pairs",
+      "lean_fragment": "      ∃ μ ν μ' ν' : Fin 4,\n        q = wStateBsmLambda (wStateBsmTau e f μ ν) (wStateBsmTau e f μ' ν')}) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\in\\mathbb R^3$, set\n$$\n\\Lambda(u,v)=\\max_{\\|n\\|=\\|n'\\|=1,\\ n\\cdot n'=0}\n\\bigl((u\\cdot n)^2+(v\\cdot n')^2\\bigr).\n$$",
+      "id": "orthogonal-unit-direction-optimization",
+      "lean_fragment": "noncomputable def wStateBsmLambda (u v : Fin 3 → ℝ) : ℝ :=\n  sSup {q : ℝ | ∃ n n' : Fin 3 → ℝ,\n    (∑ i : Fin 3, (n i)^2) = 1 ∧ (∑ i : Fin 3, (n' i)^2) = 1 ∧\n    (∑ i : Fin 3, n i * n' i) = 0 ∧\n    q = (∑ i : Fin 3, u i * n i)^2 + (∑ i : Fin 3, v i * n' i)^2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the variational value in Proposition 1 is\n$$\n\\mathcal N_c(W)=\n\\sqrt{\\max_{(e_i),(f_j)}\\ \\max_{\\mu,\\nu,\\mu',\\nu'\\in\\{0,1,2,3\\}}\n\\Lambda(\\tau_{\\mu\\nu},\\tau_{\\mu'\\nu'})}\n=\\frac{\\sqrt{13}}{3}.\n$$",
+      "id": "exact-value-and-attainment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Real.sqrt (sSup {q : ℝ |\n    ∃ e f : Fin 3 → EuclideanSpace ℝ (Fin 3),\n      Orthonormal ℝ e ∧ Orthonormal ℝ f ∧\n      ∃ μ ν μ' ν' : Fin 4,\n        q = wStateBsmLambda (wStateBsmTau e f μ ν) (wStateBsmTau e f μ' ν')}) =\n    Real.sqrt 13 / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50f241cbaeeac0db9f96dabf68247f1a83326ba8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the exact value for two identical independent pure W sources with Bell state measurements at the central nodes. It retains all frame and index choices, and the fixed proof establishes both the global bound and its attainment.",
+      "credit": "Sudip Chakrabarty and Amit Kundu give the variational formula, the attainable lower bound and the numerical observation. The Omega Institute's Trureturing supplies the proof of the exact value in the fixed Lean declaration.",
+      "motivation": "Chakrabarty and Kundu use a variational formula for the closed quantum network and find that the standard frames give a lower bound of the square root of thirteen divided by three. Their numerical search finds no larger value. The exact result also gives a white noise visibility threshold of three divided by the square root of thirteen in the same measurement class.",
+      "statement": "Let $\\lvert W\\rangle=(\\lvert001\\rangle+\\lvert010\\rangle+\\lvert100\\rangle)/\\sqrt{3}$ and $\\rho_W=\\lvert W\\rangle\\langle W\\rvert$. Write $\\boldsymbol{\\sigma}=(\\sigma_1,\\sigma_2,\\sigma_3)$ for the Pauli matrices. For orthonormal frames $(e_1,e_2,e_3)$ and $(f_1,f_2,f_3)$ of $\\mathbb R^3$, put $A_i=e_i\\cdot\\boldsymbol{\\sigma}$, $C_i=f_i\\cdot\\boldsymbol{\\sigma}$ for $i=1,2,3$, and $A_0=C_0=I_2$. Define the real correlation vector by\n$$\n(\\tau_{\\mu\\nu})_k=\\operatorname{Tr}\\!\\left[\\rho_W(A_\\mu\\otimes\\sigma_k\\otimes C_\\nu)\\right],\\qquad k=1,2,3.\n$$\nFor $u,v\\in\\mathbb R^3$, set\n$$\n\\Lambda(u,v)=\\max_{\\|n\\|=\\|n'\\|=1,\\ n\\cdot n'=0}\n\\bigl((u\\cdot n)^2+(v\\cdot n')^2\\bigr).\n$$\nProve that the variational value in Proposition 1 is\n$$\n\\mathcal N_c(W)=\n\\sqrt{\\max_{(e_i),(f_j)}\\ \\max_{\\mu,\\nu,\\mu',\\nu'\\in\\{0,1,2,3\\}}\n\\Lambda(\\tau_{\\mu\\nu},\\tau_{\\mu'\\nu'})}\n=\\frac{\\sqrt{13}}{3}.\n$$",
+      "title": "Exact Bell-state-measurement optimum for W sources in a closed network"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述两个独立且相同的纯 W 态源在中心节点采用贝尔态测量时的精确最优值，保留全部标架和指标取值。固定解答证明全局上界，并给出达到该界的取法。",
+      "credit": "Sudip Chakrabarty 与 Amit Kundu 给出变分公式、可达下界和数值观察。The Omega Institute 的 Trureturing 在固定的 Lean 声明中证明精确最优值。",
+      "motivation": "Chakrabarty 与 Kundu 用变分公式研究闭合量子网络，证明标准标架给出十三的平方根除以三这一可达下界。他们的数值搜索未发现更大的值。确定精确值后，同一测量类的白噪声临界可见度为三除以十三的平方根。",
+      "statement": "令 $\\lvert W\\rangle=(\\lvert001\\rangle+\\lvert010\\rangle+\\lvert100\\rangle)/\\sqrt{3}$，$\\rho_W=\\lvert W\\rangle\\langle W\\rvert$，并用 $\\boldsymbol{\\sigma}=(\\sigma_1,\\sigma_2,\\sigma_3)$ 表示泡利矩阵。对于 $\\mathbb R^3$ 中的正交归一标架 $(e_1,e_2,e_3)$ 和 $(f_1,f_2,f_3)$，令 $A_i=e_i\\cdot\\boldsymbol{\\sigma}$、$C_i=f_i\\cdot\\boldsymbol{\\sigma}$（$i=1,2,3$），并令 $A_0=C_0=I_2$。定义实关联向量\n$$\n(\\tau_{\\mu\\nu})_k=\\operatorname{Tr}\\!\\left[\\rho_W(A_\\mu\\otimes\\sigma_k\\otimes C_\\nu)\\right],\\qquad k=1,2,3.\n$$\n对 $u,v\\in\\mathbb R^3$，定义\n$$\n\\Lambda(u,v)=\\max_{\\|n\\|=\\|n'\\|=1,\\ n\\cdot n'=0}\n\\bigl((u\\cdot n)^2+(v\\cdot n')^2\\bigr).\n$$\n证明命题 1 的变分量满足\n$$\n\\mathcal N_c(W)=\n\\sqrt{\\max_{(e_i),(f_j)}\\ \\max_{\\mu,\\nu,\\mu',\\nu'\\in\\{0,1,2,3\\}}\n\\Lambda(\\tau_{\\mu\\nu},\\tau_{\\mu'\\nu'})}\n=\\frac{\\sqrt{13}}{3}.\n$$",
+      "title": "闭合网络中 W 态源的贝尔态测量精确最优值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084129-7031-WStateBellMeasurementOptimum",
+  "review_scope": {
+    "boundary_cases": "The index zero represents the identity observable. All repeated pairs enter the domain and zero and parallel correlations remain permissible in the inner optimization.",
+    "correspondence": {
+      "conclusion": "The nonnegative square root of the optimized squared expression equals the square root of thirteen divided by three. The fixed proof gives both an upper bound and an attaining configuration.",
+      "correspondence": "Equations five and ten supply the ket and trace, equation eleven supplies the inner optimization and equation twelve supplies the squared outer optimization. The frozen Lean uses the same domains and nested extrema as the bilingual manuscript.",
+      "definitions": "The target defines the normalized W ket, its density, Pauli and identity observables, trace correlations and the constrained squared-projection objective.",
+      "hypotheses": "The closed network uses two independent identical pure W sources, Bell state measurements in the two central frames and projective qubit measurements at the ends.",
+      "reviewer": "site-review-6e8cGPm0ZV-s6oi8oXDLh6rGjxW9dTphwlvNHN4kNIc",
+      "scope": "The target resolves the exact closed-network value for the pure W state within the Bell state measurement class. The noise threshold is an application of Appendix G.",
+      "source_statement": "For the pure W state, prove the exact value suggested by the numerical observation in Section Three D and the Table Three caption. The manuscript uses the variational definition in Proposition One."
+    },
+    "dependencies": "Mathlib supplies the mathematical vocabulary of the target. The fixed Trureturing result supplies the formal proof, with the source paper's Proposition One providing the network interpretation.",
+    "domains": "The domain comprises two real orthonormal frames, four independently chosen central indices from zero through three and two perpendicular real unit directions.",
+    "nonvacuity": "The inner domain contains pairs of coordinate unit vectors and the outer domain contains standard frames. Both optimizations attain maxima by compactness and continuity.",
+    "preparer": "site-publication-50f241cbaeeac0db9f96dabf68247f1a83326ba8",
+    "reviewer": "site-review-6e8cGPm0ZV-s6oi8oXDLh6rGjxW9dTphwlvNHN4kNIc",
+    "source_sha256": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4",
+    "target_digest": "5bffd7abc987c832a6f5d36e3b299265c4ac107d65a4f7a2985254a4fa71ad15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sudip Chakrabarty",
+      "Amit Kundu"
+    ],
+    "locator": "§III.D, “W states”, and the caption of Table III, p. 5. The variational quantity is defined in §III.B, Proposition 1 and Eqs. (10)–(12), pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Chakrabarty and Kundu obtain the lower bound using the standard frames and the index pairs (3,3) and (1,3). They report that numerical optimization finds no larger value. The Omega Institute’s TrureTuring proves the exact variational optimum, including the upper bound over arbitrary frames and its attainment, in the cited fixed Lean declaration.",
+    "revision": "50f241cbaeeac0db9f96dabf68247f1a83326ba8",
+    "sha256": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4"
+  },
+  "source_digest": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4",
+  "sources": {
+    "README.md": {
+      "sha256": "04bafbd2b05d8c1605ba15a25e9481752e50e5977abcfd8812a4d707919fa2f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexConjugate Matrix\n\nnoncomputable def wStateBsmPauli : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ\n  | 0 => !![0, 1; 1, 0]\n  | 1 => !![0, -Complex.I; Complex.I, 0]\n  | 2 => !![1, 0; 0, -1]\n\n/-- The W-state correlation vector from equation (10). -/\nnoncomputable def wStateBsmTau (e f : Fin 3 → EuclideanSpace ℝ (Fin 3)) (μ ν : Fin 4) :\n    Fin 3 → ℝ := fun k =>\n  let w : ((Fin 2 × Fin 2) × Fin 2) → ℂ := fun i =>\n    if i = ((0, 0), 1) ∨ i = ((0, 1), 0) ∨ i = ((1, 0), 0) then\n      1 / Complex.sqrt 3 else 0\n  (Matrix.trace (Matrix.vecMulVec w (star w) *\n      Matrix.kronecker (Matrix.kronecker (if μ = 0 then 1 else\n          ∑ j : Fin 3,\n            ((e (if _h : μ = 0 then 0 else ⟨μ.val - 1, by omega⟩) j : ℝ) : ℂ) •\n              wStateBsmPauli j)\n        (wStateBsmPauli k)) (if ν = 0 then 1 else\n          ∑ j : Fin 3,\n            ((f (if _h : ν = 0 then 0 else ⟨ν.val - 1, by omega⟩) j : ℝ) : ℂ) •\n              wStateBsmPauli j))).re\n\n/-- The squared projections onto two orthogonal unit directions in equation (11). -/\nnoncomputable def wStateBsmLambda (u v : Fin 3 → ℝ) : ℝ :=\n  sSup {q : ℝ | ∃ n n' : Fin 3 → ℝ,\n    (∑ i : Fin 3, (n i)^2) = 1 ∧ (∑ i : Fin 3, (n' i)^2) = 1 ∧\n    (∑ i : Fin 3, n i * n' i) = 0 ∧\n    q = (∑ i : Fin 3, u i * n i)^2 + (∑ i : Fin 3, v i * n' i)^2}\n\n/-- The sharp value of the variational expression in Proposition 1 for the pure W state. -/\ndef wishpool_target_prop : Prop :=\n  Real.sqrt (sSup {q : ℝ |\n    ∃ e f : Fin 3 → EuclideanSpace ℝ (Fin 3),\n      Orthonormal ℝ e ∧ Orthonormal ℝ f ∧\n      ∃ μ ν μ' ν' : Fin 4,\n        q = wStateBsmLambda (wStateBsmTau e f μ ν) (wStateBsmTau e f μ' ν')}) =\n    Real.sqrt 13 / 3\n",
+    "state": "preparing",
+    "target_digest": "5bffd7abc987c832a6f5d36e3b299265c4ac107d65a4f7a2985254a4fa71ad15"
+  },
+  "target_id": "proposition"
+}
